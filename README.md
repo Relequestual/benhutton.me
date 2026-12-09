@@ -30,4 +30,4 @@ In **Workers & Pages → benhutton-me → Settings → Build**, use the v3 build
 
 If the build command is already `npm run generate`, it can stay: it runs the same script and Yarn still installs the dependencies. The old bare `nuxt generate` command fails because the Nuxt executable is not on the build shell's PATH.
 
-Set `YARN_VERSION=4.19.0` in the Preview environment to match the repository's Yarn pin during automatic dependency installation. Verify a successful preview before merging. Once the preview passes, set the same variable in Production just before merging. Do not retry a production build of the old Yarn Classic branch. No server runtime is required.
+Cloudflare Pages detected the Yarn version pinned in `package.json` and installed dependencies with it, so no `YARN_VERSION` override is needed. Verify a successful preview before merging. No server runtime is required.
