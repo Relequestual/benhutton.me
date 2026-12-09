@@ -1,0 +1,89 @@
+html {
+  font-family: 'Source Sans Pro', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+  font-size: 18px;
+  line-height: 1.5;
+  word-spacing: 1px;
+  -webkit-text-size-adjust: 100%;
+  -moz-osx-font-smoothing: grayscale;
+  -webkit-font-smoothing: antialiased;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+body { margin: 0; background: #000; }
+
+.homepage {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+  background: #000 url('/images/night-sky-1920.webp') center / cover no-repeat;
+}
+
+@media (max-width: 700px) and (max-resolution: 1.5dppx) {
+  .homepage { background-image: url('/images/night-sky-960.webp'); }
+}
+
+.headshot {
+  position: relative;
+  z-index: 1;
+  display: block;
+  margin: .75rem auto -2.5rem;
+  border: 2px solid #fff;
+  border-radius: 50%;
+}
+
+.card-position {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.card {
+  flex: 1;
+  min-width: 0;
+  max-width: 32rem;
+  margin: auto 1.5rem;
+  border: 2px solid #fff;
+  background: rgb(249 250 251 / 50%);
+}
+
+.card h1 {
+  margin: 3rem 0 1rem;
+  font-size: 2.25rem;
+  font-weight: 400;
+  line-height: 2.5rem;
+  text-align: center;
+}
+
+.profile-links { max-width: 28rem; margin: 0 auto; }
+
+.profile-link {
+  display: block;
+  margin: .75rem 1.25rem;
+  padding: .5rem;
+  border: 1px solid #000;
+  color: #000;
+  background: #fff;
+  font-weight: 800;
+  text-align: center;
+  text-decoration: none;
+  transition: transform .3s ease-in-out;
+}
+
+.profile-link:hover { transform: scale(1.1); }
+.profile-link:focus-visible { outline: 3px solid #000; outline-offset: 3px; }
+.profile-link--twitter { color: #1da1f2; }
+.profile-link--schema { color: #059669; }
+.profile-link--coffee { color: #f59e0b; }
+.profile-link--linkedin { color: #1d4ed8; }
+.profile-link--speaker { color: #047857; }
+.profile-link--collective { color: #3b82f6; }
+
+.photo-credit { margin: 0 0 1rem; font-size: .75rem; line-height: 1rem; text-align: center; }
+.photo-credit a { color: inherit; text-decoration: none; }
+.photo-credit a:hover, .photo-credit a:focus-visible { text-decoration: underline; }
+
+@media (prefers-reduced-motion: reduce) {
+  .profile-link { transition: none; }
+  .profile-link:hover { transform: none; }
+}

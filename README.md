@@ -1,20 +1,25 @@
 # benhutton.me
 
-## Build Setup
+A one-page personal site built with Nuxt 4 and deployed as static files on Cloudflare Pages.
 
-```bash
-# install dependencies
-$ yarn install
+## Develop
 
-# serve with hot reload at localhost:3000
-$ yarn dev
+Use the Node version in `.node-version` and install from the npm lockfile:
 
-# build for production and launch server
-$ yarn build
-$ yarn start
-
-# generate static project
-$ yarn generate
+```sh
+npm ci
+npm run dev
 ```
 
-For detailed explanation on how things work, check out [Nuxt.js docs](https://nuxtjs.org).
+## Generate and verify
+
+```sh
+npm run generate
+npm test
+```
+
+Serve `dist/` with any static server to preview the generated site. The image variants in `public/images/` are pre-sized; the build does not run an image optimizer.
+
+## Cloudflare Pages
+
+Use the v3 build image with npm (the repo has `package-lock.json`, not `yarn.lock`). The site is statically generated with `nuxt generate` (or `npm run generate`) and publishes `dist/`, matching the existing project settings. No server runtime or production environment variables are required.
