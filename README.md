@@ -22,4 +22,9 @@ Serve `dist/` with any static server to preview the generated site. The image va
 
 ## Cloudflare Pages
 
-Use the v3 build image with npm (the repo has `package-lock.json`, not `yarn.lock`). The site is statically generated with `nuxt generate` (or `npm run generate`) and publishes `dist/`, matching the existing project settings. No server runtime or production environment variables are required.
+Use the v3 build image with npm (the repo has `package-lock.json`, not `yarn.lock`). In **Workers & Pages → benhutton-me → Settings → Build**, use:
+
+- **Build command:** `npm run generate`
+- **Build output directory:** `dist`
+
+The old bare `nuxt generate` command fails in Cloudflare's build shell because `nuxt` is not on its PATH. Running the npm script makes the installed Nuxt executable available. Update the command and verify a successful preview before merging. No server runtime or production environment variables are required.
