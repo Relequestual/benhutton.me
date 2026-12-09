@@ -91,3 +91,11 @@ sw.*
 
 # Nitro output
 .output/
+
+# Yarn local state
+/.yarn/*
+!/.yarn/patches
+!/.yarn/plugins
+!/.yarn/releases
+!/.yarn/sdks
+!/.yarn/versions
